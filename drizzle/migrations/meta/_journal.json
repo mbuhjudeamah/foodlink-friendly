@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797173972995,
+      "tag": "0000_foodlink_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797174101342,
+      "tag": "0001_grant_owner_admin",
+      "breakpoints": true
+    }
+  ]
+}
