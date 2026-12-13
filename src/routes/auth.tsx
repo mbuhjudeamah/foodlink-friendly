@@ -86,7 +86,7 @@ function AuthPage() {
       options: { emailRedirectTo: window.location.origin + "/dashboard", data: meta },
     });
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     if (data.session) navigate({ to: "/dashboard", replace: true });
     else setCheckEmail(true);
   }
@@ -100,10 +100,10 @@ function AuthPage() {
         await runSetup();
       } catch {
         setBusy(false);
-        return toast.error("Could not prepare the demo accounts. Please try again.");
+        toast.error("Could not prepare the demo accounts. Please try again."); return;
       }
       setBusy(false);
-      return signIn(email, DEMO_PASSWORD);
+      await signIn(email, DEMO_PASSWORD); return;
     }
     setBusy(false);
     navigate({ to: "/dashboard", replace: true });
